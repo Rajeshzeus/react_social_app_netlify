@@ -1,0 +1,270 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f2f4f8;
+  color: #333;
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ========== APP CONTAINER ========== */
+.App {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #fff;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ========== HEADER ========== */
+header {
+  background-color: #0066cc;
+  color: white;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  font-size: 1.75rem;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  background-color: #0066cc;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  position: sticky;
+  bottom: 0;
+}
+
+/* ========== NAVIGATION ========== */
+/* NAVIGATION BAR - Horizontal layout */
+.Nav {
+  background-color: #e5e6e7;
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between; /* space between search + links */
+  align-items: center;
+  flex-wrap: wrap; /* Wrap on small screens */
+  gap: 1rem;
+  border-bottom: 1px solid #ddd;
+}
+
+/* SEARCH FORM - Inline with nav links */
+.searchForm {
+  flex-grow: 1;
+  max-width: 400px;
+}
+
+/* Hide label visually, keep for screen readers */
+.searchForm label {
+  position: absolute;
+  left: -9999px;
+}
+
+/* Input styling */
+.searchForm input[type="text"] {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* NAV LINKS */
+.Nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* .Nav li a {
+  text-decoration: none;
+  color: #0066cc;
+  font-weight: 500;
+}
+
+.Nav li a:hover {
+  text-decoration: underline;
+} */
+ .Nav li a {
+  position: relative;
+  color: #0066cc;
+  text-decoration: none;
+  padding-bottom: 3px;
+}
+
+.Nav li a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #ee9105;
+  transition: width 0.3s ease;
+}
+
+.Nav li a:hover::after {
+  width: 100%;
+}
+
+
+/* ========== MAIN SECTION ========== */
+main {
+  flex: 1;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ========== POST STYLING ========== */
+.post {
+  background-color: #fdfdfd;
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  transition: box-shadow 0.2s ease;
+}
+
+.post:hover {
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.post h2 {
+  color: #003366;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.post p {
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* ========== ABOUT & MISSING PAGE ========== */
+.about, .missing {
+  padding: 1rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+/* ========== BUTTONS ========== */
+.editbutton {
+  padding: 0.5rem 1rem;
+  background-color: #2f66cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.deletebutton {
+  padding: 0.5rem 1rem;
+  background-color: #d11313;
+  color: white;
+  border: none;
+  margin: 0.5rem;
+  border-radius: 4px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #443005;
+}
+
+/* Optional: Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #ccc;
+  border-radius: 3px;
+}
+
+/* NEW POST FORM STYLES */
+.NewPost {
+  width: 100%;
+  max-width: 500px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.NewPost h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.newPostForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.newPostForm label {
+  font-weight: 500;
+  color: #555;
+}
+
+.newPostForm input[type="text"],
+.newPostForm textarea {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  transition: border-color 0.3s ease;
+  resize: vertical;
+}
+
+.newPostForm input[type="text"]:focus,
+.newPostForm textarea:focus {
+  border-color: #007bff;
+  outline: none;
+}
+
+.newPostForm textarea {
+  min-height: 120px;
+  font-family: inherit;
+}
+
+.newPostForm button {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.newPostForm button:hover,
+.newPostForm button:focus {
+  background-color: #0056b3;
+}
